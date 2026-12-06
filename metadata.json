@@ -1,0 +1,6 @@
+{
+  "name": "SL Laundry Hub",
+  "description": "SL Laundry Hub — Premium laundry, dry cleaning, saree rolling, polishing, steam ironing, and free home delivery in Uppal, Hyderabad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-navy-950: #061021;
+  --color-navy-900: #0a1931;
+  --color-navy-800: #11264a;
+  --color-royal-700: #1d4ed8;
+  --color-royal-600: #2563eb;
+  --color-ice-50: #f4f8ff;
+  --color-ice-100: #e8f1ff;
+  --color-silver-300: #cbd5e1;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 6rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes marqueeScrollLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeScrollRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drumSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes waterSlosh {
+  0%,
+  100% {
+    transform: translateX(-6%) translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateX(6%) translateY(-4px) rotate(1.5deg);
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(6px, -85px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes splashPulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+.animate-marquee-left {
+  animation: marqueeScrollLeft 34s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marqueeScrollRight 30s linear infinite;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+.animate-water-slosh {
+  animation: waterSlosh 3.2s ease-in-out infinite;
+}
+
+.animate-bubble-rise {
+  animation: bubbleRise 3.8s ease-in infinite;
+}
+
+.animate-splash-pulse {
+  animation: splashPulse 2.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-water-slosh,
+  .animate-bubble-rise,
+  .animate-splash-pulse {
+    animation: none !important;
+  }
+}
